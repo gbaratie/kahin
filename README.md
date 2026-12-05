@@ -84,6 +84,11 @@ Sans `NEXT_PUBLIC_API_URL`, le front utilise un stockage **in-memory** local (se
 - `NEXT_PUBLIC_BYPASS_ADMIN_AUTH` : si `true`, débloque l’UI animateur **sans** API (développement uniquement ; ne remplace pas une vraie authentification).
 - API : `PORT` (défaut 4000 ; souvent fourni par la plateforme en prod), `NODE_ENV`, `QUIZ_JSON_PATH` (optionnel, dev / sans `DATABASE_URL`), `DATABASE_URL` (Postgres Neon en prod). Voir [`apps/api/README.md`](apps/api/README.md), [`docs/neon.md`](docs/neon.md) et `render.yaml`.
 
+### Importer un QCM JSON
+
+Depuis la page de création, **Importer un QCM JSON** charge un fichier ou du texte
+dans un brouillon à relire. Voir [le format et un exemple](docs/qcm-import.md).
+
 ### Connexion animateur (admin)
 
 Dès que le front utilise l’API (`NEXT_PUBLIC_API_URL`), les routes **quiz** (liste, CRUD, lancement) et les actions **question suivante / avancer si temps écoulé** exigent un jeton obtenu par `POST /api/auth/login`.

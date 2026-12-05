@@ -1,0 +1,18 @@
+{
+  "title": "Atelier fictif — calcul d’heure",
+  "questions": [
+    {
+      "label": "Un atelier commence à 14 h 10 et dure exactement 35 minutes. À quelle heure se termine-t-il ?",
+      "type": "qcm",
+      "choices": [
+        { "label": "14 h 35" },
+        { "label": "14 h 45" },
+        { "label": "14 h 50" },
+        { "label": "15 h 05" }
+      ],
+      "correctChoiceIndex": 1,
+      "timerSeconds": 20,
+      "playMode": "discovery"
+    }
+  ]
+}

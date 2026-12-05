@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import Head from 'next/head';
+import { Alert, Box, Button } from '@mui/material';
 import { useRouter } from 'next/router';
 import Layout from '@/components/Layout';
 import AdminRouteGuard from '@/components/AdminRouteGuard';
 import { useCreateQuiz } from '@/qcm/hooks/useCreateQuiz';
+import QcmImportDialog from '@/qcm/components/QcmImportDialog';
 import QcmForm, {
   initialQuestion,
   draftToPayload,
@@ -15,13 +17,19 @@ function QcmCreatePageContent() {
   const [title, setTitle] = useState('');
   const [coefficient, setCoefficient] = useState(1);
   const [questions, setQuestions] = useState([initialQuestion()]);
+  const [showImport, setShowImport] = useState(false);
+  const [imported, setImported] = useState(false);
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     const quiz = await createQuiz(
       draftToPayload(title, questions, coefficient)
     );
-    if (quiz) router.push('/');
+    if (quiz) {
+      router.push(
+        imported ? `/qcm/edit/quiz?quizId=${encodeURIComponent(quiz.id)}` : '/'
+      );
+    }
   };
 
   const handleSaveAndLaunch = async (e: React.FormEvent) => {
@@ -37,6 +45,46 @@ function QcmCreatePageContent() {
       <Head>
         <title>Créer un QCM</title>
       </Head>
+      <Box sx={{ maxWidth: 1100, mx: 'auto', px: 2, pt: 2 }}>
+        <Button
+          variant="outlined"
+          disabled={loading}
+          onClick={() => setShowImport(true)}
+        >
+          Importer un QCM JSON
+        </Button>
+        {imported && (
+          <Alert severity="info" sx={{ mt: 2 }}>
+            Brouillon chargé. Relisez les questions puis enregistrez le QCM.
+            Aucune session ne sera lancée.
+          </Alert>
+        )}
+      </Box>
+      {showImport && (
+        <QcmImportDialog
+          onClose={() => setShowImport(false)}
+          onLoad={({
+            title: importedTitle,
+            coefficient: importedCoefficient,
+            questions: importedQuestions,
+          }) => {
+            setTitle(importedTitle);
+            setCoefficient(importedCoefficient);
+            setQuestions(
+              importedQuestions.map(
+                ({ timerSeconds, playMode, ...question }) => ({
+                  ...initialQuestion(),
+                  ...question,
+                  ...(timerSeconds === undefined ? {} : { timerSeconds }),
+                  ...(playMode === undefined ? {} : { playMode }),
+                })
+              )
+            );
+            setImported(true);
+            setShowImport(false);
+          }}
+        />
+      )}
       <QcmForm
         pageTitle="Créer un QCM"
         title={title}
@@ -51,7 +99,7 @@ function QcmCreatePageContent() {
         secondarySubmitLabel={
           loading ? 'Enregistrement…' : 'Enregistrer et lancer'
         }
-        onSecondarySubmit={handleSaveAndLaunch}
+        onSecondarySubmit={imported ? undefined : handleSaveAndLaunch}
         error={error}
       />
     </Layout>
