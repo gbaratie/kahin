@@ -18,22 +18,22 @@
     "@kahin/qcm-domain": "1.0.0",
     "@kahin/qcm-infrastructure": "1.0.0",
     "@kahin/shared-utils": "1.0.0",
-    "@mui/icons-material": "^5.14.0",
-    "@mui/material": "^5.14.0",
+    "@mui/icons-material": "^9.6.0",
+    "@mui/material": "^9.6.0",
     "html2canvas": "^1.4.1",
-    "next": "^15.5.29",
+    "next": "^16.5.1",
     "qrcode.react": "^4.2.0",
-    "react": "18.2.0",
-    "react-dom": "18.2.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "react-wordcloud": "^1.2.7",
-    "recharts": "^2.12.0"
+    "recharts": "^3.11.3"
   },
   "devDependencies": {
-    "@types/node": "^20.4.2",
-    "@types/react": "^18.2.12",
-    "@types/react-dom": "^18.2.5",
-    "eslint": "^8.57.0",
-    "eslint-config-next": "^15.5.29",
-    "typescript": "^5.1.6"
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.16.0",
+    "eslint-config-next": "^16.5.1",
+    "typescript": "^7.0.2"
   }
 }
