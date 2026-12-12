@@ -21,3 +21,7 @@ export { JsonFileClassRepository } from './JsonFileClassRepository';
 export { PostgresClassRepository } from './PostgresClassRepository';
 export { JsonFileGradeRepository } from './JsonFileGradeRepository';
 export { PostgresGradeRepository } from './PostgresGradeRepository';
+export {
+  PostgresBackedSessionRepository,
+  reviveSession,
+} from './PostgresBackedSessionRepository';

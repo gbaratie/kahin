@@ -1,7 +1,7 @@
 /**
  * Injection des dépendances : use cases + repositories.
  * Quiz / questions / thèmes / classes / notes : JSON en dev, Postgres en production.
- * Sessions : in-memory.
+ * Sessions : en mémoire, sauvegardées dans Postgres en production (reprise après veille).
  */
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -16,6 +16,7 @@ import {
   PostgresClassRepository,
   JsonFileGradeRepository,
   PostgresGradeRepository,
+  PostgresBackedSessionRepository,
 } from '@kahin/qcm-infrastructure/node';
 import {
   InMemorySessionRepository,
@@ -118,7 +119,9 @@ const questionRepo = createQuestionRepository();
 const themeRepo = createThemeRepository();
 const classRepo = createClassRepository();
 const gradeRepo = createGradeRepository();
-const sessionRepo = new InMemorySessionRepository();
+const sessionRepo = isPostgresStorage()
+  ? new PostgresBackedSessionRepository()
+  : new InMemorySessionRepository();
 const realtimeTransport = new MockRealtimeTransport();
 
 export const createQuizUseCase = new CreateQuizUseCase(quizRepo);
