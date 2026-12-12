@@ -7,6 +7,8 @@ services:
   - type: web
     name: kahin-api
     runtime: node
+    # Ne redéploie qu'une fois les checks GitHub (tests + lint) au vert.
+    autoDeployTrigger: checksPass
     buildCommand: npm ci --include=dev && npm run build:api
     startCommand: npm run start -w api
     envVars:

@@ -39,6 +39,11 @@ jobs:
           npm run build -w @kahin/qcm-infrastructure
           npm run build -w @kahin/shared-utils
 
+      - name: Tests et lint (bloquent la publication)
+        run: |
+          npm test
+          npm run lint
+
       - name: Set base path for GitHub Pages
         id: basepath
         run: |
