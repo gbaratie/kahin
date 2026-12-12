@@ -283,8 +283,12 @@ export type SessionJoinInfoDto = {
 
 export const apiListClasses = {
   async execute(): Promise<SchoolClassSummaryDto[]> {
-    const { data, error } =
-      await apiFetch<SchoolClassSummaryDto[]>('/api/classes');
+    const { data, error } = await apiFetch<SchoolClassSummaryDto[]>(
+      '/api/classes',
+      {
+        requireAdminAuth: true,
+      }
+    );
     if (error) throw new Error(error);
     return Array.isArray(data) ? data : [];
   },
@@ -293,7 +297,8 @@ export const apiListClasses = {
 export const apiGetClass = {
   async execute(classId: string): Promise<SchoolClassDto> {
     const { data, error } = await apiFetch<SchoolClassDto>(
-      `/api/classes/${encodeURIComponent(classId)}`
+      `/api/classes/${encodeURIComponent(classId)}`,
+      { requireAdminAuth: true }
     );
     if (error) throw new Error(error);
     if (!data) throw new Error('Class not found');

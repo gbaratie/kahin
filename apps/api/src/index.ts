@@ -18,6 +18,8 @@ import {
 } from './container.js';
 
 const app = express();
+// Derrière le proxy de Render : l'IP du client vient de X-Forwarded-For (pour la limite de connexion).
+app.set('trust proxy', 1);
 const PORT = process.env.PORT ?? 4000;
 
 app.use(cors());

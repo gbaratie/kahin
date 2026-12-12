@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import rateLimit from 'express-rate-limit';
 import { handleAsync } from '../middleware/handleAsync.js';
 import {
   safeEqualUtf8,
@@ -8,8 +9,22 @@ import {
 
 export const authRoutes = Router();
 
+/**
+ * Freine la force brute sur le mot de passe animateur :
+ * 10 tentatives par IP et par quart d'heure, les connexions réussies ne comptent pas.
+ */
+const loginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  skipSuccessfulRequests: true,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  message: { error: 'Trop de tentatives, réessayez dans quelques minutes.' },
+});
+
 authRoutes.post(
   '/login',
+  loginLimiter,
   handleAsync(async (req, res) => {
     const secret = process.env.ADMIN_AUTH_SECRET;
     const expectedUser = process.env.ADMIN_USERNAME;

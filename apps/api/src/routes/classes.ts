@@ -15,17 +15,20 @@ import {
 
 export const classRoutes = Router();
 
-/** Liste publique (id, nom, effectif) pour le lancement de session. */
+/** Liste des classes (animateur). Les élèves passent par /api/session/join-info. */
 classRoutes.get(
   '/',
+  requireAdminAuth,
   handleAsync(async (_req, res) => {
     const classes = await listClassesUseCase.execute();
     res.json(classes);
   })
 );
 
+/** Détail d'une classe avec les noms des élèves (données personnelles) : animateur seulement. */
 classRoutes.get(
   '/:classId',
+  requireAdminAuth,
   handleAsync(async (req, res) => {
     const schoolClass = await getClassUseCase.execute(req.params.classId);
     res.json(schoolClass);
