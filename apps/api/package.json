@@ -27,7 +27,7 @@
     "swagger-ui-express": "^5.0.1"
   },
   "devDependencies": {
-    "tsx": "^4.7.0",
+    "tsx": "^4.23.16",
     "typescript": "^5.1.6"
   }
 }
